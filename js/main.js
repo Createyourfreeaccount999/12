@@ -174,8 +174,18 @@ new Vue({
       }
 
       if (col === 'col2') {
+        const ratio = done / total;
+
+
         if (done === total && total > 0) {
           this.moveToCompleted(card);
+        }
+
+        else if (ratio <= 0.5) {
+
+          if (this.col1.length < 3) {
+            this.moveCardBetweenArrays(card, this.col2, this.col1);
+          }
         }
       }
 
