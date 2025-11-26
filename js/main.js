@@ -1,5 +1,5 @@
 Vue.component('task-card', {
-  props: ['card', 'col', 'isCol1Locked'],
+  props: ['card', 'col', 'isCol1Locked', 'col1Full'],
   template: `
     <div :class="['card', { completed: card.completed }]">
       <h3>{{ card.title }}</h3>
@@ -25,6 +25,7 @@ Vue.component('task-card', {
     isDisabled() {
       if (this.card.completed) return true;
       if (this.col === 'col1' && this.isCol1Locked) return true;
+      if (this.col === 'col2' && this.col1Full) return true;
       return false;
     }
   },
@@ -97,6 +98,7 @@ Vue.component('board-column', {
         :card="card"
         :col="col"
         :is-col1-locked="locked"
+        :col1-full="$parent.col1.length >= 3"
         @update="onUpdate"
       ></task-card>
       <slot></slot>
